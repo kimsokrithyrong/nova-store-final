@@ -1,0 +1,113 @@
+.form-container {
+  max-width: 720px;
+  padding: 26px;
+}
+
+.intro {
+  margin: 0 0 20px;
+  font-size: 14px;
+}
+
+.type-choice {
+  margin-bottom: 20px;
+}
+
+.type-buttons {
+  display: flex;
+  gap: 8px;
+}
+
+.type-buttons button {
+  padding: 9px 24px;
+  font-weight: 600;
+}
+
+.type-buttons button.on {
+  background: #1f5fa8;
+  border-color: #1f5fa8;
+  color: #fff;
+}
+
+.hint {
+  margin: 5px 0 0;
+  font-size: 13px;
+  color: #888;
+}
+
+.form-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+
+.form-grid .full {
+  grid-column: 1 / -1;
+}
+
+.form-actions {
+  display: flex;
+  gap: 10px;
+  margin-top: 24px;
+}
+
+.alert {
+  padding: 10px 14px;
+  border-radius: 6px;
+  font-size: 14px;
+  margin: 0 0 18px;
+}
+
+.alert.error {
+  background: #fbeceb;
+  border: 1px solid #e3bdb9;
+  color: #b23b32;
+}
+
+.alert.success {
+  background: #eaf3ea;
+  border: 1px solid #b9d6bb;
+  color: #2f6b39;
+}
+
+.link {
+  background: none;
+  border: none;
+  padding: 0 0 0 6px;
+  color: #1f5fa8;
+  text-decoration: underline;
+  font-size: 14px;
+}
+
+
+
+@media (max-width: 700px) {
+  .type-choice {
+  margin-bottom: 20px;
+}
+
+.type-buttons {
+  display: flex;
+  gap: 8px;
+}
+
+.type-buttons button {
+  padding: 9px 24px;
+  font-weight: 600;
+}
+
+.type-buttons button.on {
+  background: #1f5fa8;
+  border-color: #1f5fa8;
+  color: #fff;
+}
+
+.hint {
+  margin: 5px 0 0;
+  font-size: 13px;
+  color: #888;
+}
+
+.form-grid {
+    grid-template-columns: 1fr;
+  }
+}

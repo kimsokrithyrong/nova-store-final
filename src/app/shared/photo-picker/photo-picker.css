@@ -1,0 +1,39 @@
+.photos {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+
+.photo {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  width: 104px;
+}
+
+.photo img {
+  width: 104px;
+  height: 78px;
+  object-fit: contain;
+  background: #f2f2f2;
+  border-radius: 6px;
+}
+
+.photo button,
+.photo .main {
+  padding: 3px 6px;
+  font-size: 12px;
+  text-align: center;
+}
+
+.photo .main {
+  color: #1f5fa8;
+  font-weight: 600;
+}
+
+.link-row {
+  display: flex;
+  gap: 8px;
+  margin-top: 8px;
+}

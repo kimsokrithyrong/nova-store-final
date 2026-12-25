@@ -1,0 +1,14 @@
+# Built files and installed packages (made again by npm install / ng build)
+/dist
+/node_modules
+/.angular
+/coverage
+
+# Computer and editor files
+.DS_Store
+Thumbs.db
+*.log
+.idea/
+
+# Never publish secrets
+.env

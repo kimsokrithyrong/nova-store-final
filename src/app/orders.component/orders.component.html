@@ -1,0 +1,58 @@
+@if (auth.isAdmin()) {
+  <h1>Customer orders</h1>
+  <p class="muted">
+    {{ orders.length }} order(s), $ {{ totalSales() | number: '1.2-2' }} in total. Orders placed in this
+    browser.
+  </p>
+} @else {
+  <h1>My orders</h1>
+  <p class="muted">{{ orders.length }} order(s) placed in this browser.</p>
+}
+
+@for (order of orders; track $index) {
+  <article class="card order">
+    <div class="order-head">
+      <div>
+        <strong>{{ order.invoiceNo }}</strong>
+        <span class="muted">{{ order.date | date: 'd MMM y, HH:mm' }}</span>
+      </div>
+      @if (auth.isAdmin()) {
+        <span class="email">{{ order.email }}</span>
+      }
+    </div>
+
+    @for (item of order.items; track $index) {
+      <div class="row">
+        <span>{{ item.quantity }} x {{ item.name }} <span class="muted">({{ item.variant }})</span></span>
+        <span>$ {{ item.price * item.quantity | number: '1.2-2' }}</span>
+      </div>
+    }
+    @if (order.shipping) {
+      <p class="ship muted">
+        Deliver to {{ order.shipping.fullName }}, {{ order.shipping.phone }}, {{ order.shipping.address }},
+        {{ order.shipping.city }}.
+        @if (order.shipping.note) {
+          Note: {{ order.shipping.note }}.
+        }
+        Payment: {{ order.payment }}.
+      </p>
+    }
+    <div class="row muted">
+      <span>VAT and delivery</span>
+      <span>$ {{ order.vat + order.delivery | number: '1.2-2' }}</span>
+    </div>
+    <div class="row total">
+      <span>Total</span>
+      <span>$ {{ order.total | number: '1.2-2' }}</span>
+    </div>
+  </article>
+} @empty {
+  <div class="card empty">
+    <h2>No orders yet</h2>
+    @if (auth.isAdmin()) {
+      <p class="muted">Orders will show up here when a customer buys something.</p>
+    } @else {
+      <a routerLink="/products">Browse the shop</a>
+    }
+  </div>
+}

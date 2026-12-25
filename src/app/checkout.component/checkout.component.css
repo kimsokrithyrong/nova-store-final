@@ -1,0 +1,80 @@
+.layout {
+  display: grid;
+  grid-template-columns: 1fr 320px;
+  gap: 24px;
+  align-items: start;
+}
+
+.box {
+  padding: 22px;
+}
+
+.box h2 {
+  font-size: 18px;
+  margin: 0 0 14px;
+}
+
+.fields {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.full {
+  grid-column: 1 / -1;
+}
+
+.choice {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 0;
+}
+
+.choice input {
+  width: auto;
+  margin: 0;
+}
+
+.small {
+  font-size: 13px;
+}
+
+.row {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 6px 0;
+  font-size: 14px;
+}
+
+.row span:last-child {
+  white-space: nowrap;
+}
+
+.total {
+  border-top: 1px solid #e6e6e6;
+  margin-top: 6px;
+  padding-top: 12px;
+  font-size: 17px;
+  font-weight: 700;
+}
+
+.wide {
+  width: 100%;
+  margin: 14px 0 12px;
+  padding: 11px;
+}
+
+.done {
+  padding: 40px 24px;
+  text-align: center;
+}
+
+@media (max-width: 800px) {
+  .layout,
+  .fields {
+    grid-template-columns: 1fr;
+  }
+}

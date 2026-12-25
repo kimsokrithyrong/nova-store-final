@@ -1,0 +1,45 @@
+<h1>Admin</h1>
+
+<div class="numbers">
+  <a class="card number" routerLink="/products"><strong>{{ products.products.length }}</strong> products</a>
+  <a class="card number" routerLink="/orders"><strong>{{ orders.getOrders().length }}</strong> orders</a>
+  <a class="card number" routerLink="/orders">
+    <strong>$ {{ totalSales() | number: '1.2-2' }}</strong> total sales
+  </a>
+  <div class="card number"><strong>{{ users.length }}</strong> users</div>
+</div>
+
+@if (message) {
+  <p class="success">{{ message }}</p>
+}
+
+<section class="card box">
+  <h2>Users who logged in on this computer</h2>
+  @for (user of users; track user.email) {
+    <div class="line">
+      <span class="text">{{ user.email }}</span>
+      <span class="muted">{{ user.lastLogin | date: 'd MMM y, HH:mm' }}</span>
+      @if (isMe(user)) {
+        <span class="muted">You</span>
+      } @else if (canDelete(user)) {
+        <button class="btn-danger" (click)="deleteUser(user)">Delete</button>
+      } @else {
+        <span class="muted">DummyJSON account</span>
+      }
+    </div>
+  } @empty {
+    <p class="muted">Nobody has logged in yet.</p>
+  }
+</section>
+
+<section class="card box">
+  <h2>Low stock (3 or fewer)</h2>
+  @for (product of lowStock(); track product.id) {
+    <div class="line">
+      <a class="text" [routerLink]="['/products/detail', product.id]">{{ product.name }}</a>
+      <span>{{ product.stock }} left</span>
+    </div>
+  } @empty {
+    <p class="muted">Every product has enough stock.</p>
+  }
+</section>

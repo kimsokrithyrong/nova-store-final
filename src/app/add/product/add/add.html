@@ -1,0 +1,149 @@
+<div class="form-container card">
+  <h1>Add a new item</h1>
+  <p class="muted intro">The item is saved in your browser, so it is still here next time.</p>
+
+  @if (error) {
+    <p class="alert error">{{ error }}</p>
+  }
+  @if (success) {
+    <p class="alert success">
+      {{ success }}
+      <button class="link" (click)="goToList()">View it in the shop</button>
+    </p>
+  }
+
+  <div class="type-choice">
+    <label>What are you selling?</label>
+    <div class="type-buttons">
+      <button type="button" [class.on]="type === 'laptop'" (click)="type = 'laptop'; onTypeChange()">
+        Laptop
+      </button>
+      <button
+        type="button"
+        [class.on]="type === 'tablet'"
+        (click)="type = 'tablet'; onTypeChange()">
+        Tablet
+      </button>
+      <button
+        type="button"
+        [class.on]="type === 'accessory'"
+        (click)="type = 'accessory'; onTypeChange()">
+        Accessory
+      </button>
+    </div>
+  </div>
+
+  <div class="form-grid">
+    <div>
+      <label for="name">Item name</label>
+      <input
+        id="name"
+        type="text"
+        [(ngModel)]="name"
+        name="name"
+        [placeholder]="isComputer ? 'Nova Book Air 14' : 'Wireless Mouse'" />
+    </div>
+
+    <div>
+      <label for="brand">Brand</label>
+      <input id="brand" type="text" [(ngModel)]="brand" name="brand" placeholder="Nova" />
+    </div>
+
+    <div>
+      <label for="price">Price ($)</label>
+      <input id="price" type="number" [(ngModel)]="price" name="price" placeholder="749" />
+    </div>
+
+    <div>
+      <label for="stock">Stock</label>
+      <input id="stock" type="number" [(ngModel)]="stock" name="stock" />
+    </div>
+
+    <div>
+      <label for="discount">Discount (%)</label>
+      <input id="discount" type="number" min="0" max="99" [(ngModel)]="discount" name="discount" />
+    </div>
+
+    <div>
+      <label for="category">Category</label>
+      <select id="category" [(ngModel)]="category" name="category">
+        @for (c of categories; track c) {
+          <option [value]="c">{{ c }}</option>
+        }
+      </select>
+    </div>
+
+    <div>
+      <label for="color">Colour</label>
+      <select id="color" [(ngModel)]="color" name="color">
+        @for (c of colors; track c) {
+          <option [value]="c">{{ c }}</option>
+        }
+      </select>
+    </div>
+
+    @if (isComputer) {
+      <div class="full">
+        <label for="cpu">Processor</label>
+        <input
+          id="cpu"
+          type="text"
+          [(ngModel)]="cpu"
+          name="cpu"
+          placeholder="Intel Core i5-1335U" />
+      </div>
+
+      <div>
+        <label for="ram">Memory</label>
+        <input id="ram" type="text" [(ngModel)]="ram" name="ram" placeholder="16GB" />
+      </div>
+
+      <div>
+        <label for="storage">Storage</label>
+        <input id="storage" type="text" [(ngModel)]="storage" name="storage"
+          placeholder="SSD 512GB PCIe" />
+      </div>
+    } @else {
+      <div class="full">
+        <label for="ram">Key spec (optional)</label>
+        <input id="ram" type="text" [(ngModel)]="ram" name="ram" placeholder="Bluetooth 5.3" />
+      </div>
+    }
+
+    <div>
+      <label for="display">Display</label>
+      <input id="display" type="text" [(ngModel)]="display" name="display"
+        [placeholder]="isComputer ? '15.6&quot; FHD' : 'No display'" />
+    </div>
+
+    <div class="full">
+      <label for="photo-files">Photos (up to 5, optional)</label>
+      <app-photo-picker [photos]="photos"></app-photo-picker>
+      <p class="hint">Leave this empty and the app draws a simple icon instead.</p>
+    </div>
+
+    <div class="full">
+      <label for="variants">Options (separate with a comma)</label>
+      <input id="variants" type="text" [(ngModel)]="variantsText" name="variants" />
+      <p class="hint">
+        The choices a customer can pick, like "Standard", "1TB" or "Black".
+        To give an option its own price, write it in brackets: "White ($405)".
+      </p>
+    </div>
+
+    <div class="full">
+      <label for="description">Description</label>
+      <textarea
+        id="description"
+        rows="3"
+        [(ngModel)]="description"
+        name="description"
+        placeholder="Tell customers what makes this item good."></textarea>
+    </div>
+  </div>
+
+  <div class="form-actions">
+    <button class="btn-primary" (click)="onSubmit()">Save item</button>
+    <button (click)="resetForm()">Clear form</button>
+  </div>
+</div>

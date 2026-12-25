@@ -1,0 +1,16 @@
+.about {
+  max-width: 480px;
+  padding: 28px;
+}
+
+.about ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.about li {
+  padding: 13px 0;
+  border-top: 1px solid #eee;
+  font-size: 17px;
+}

@@ -1,0 +1,63 @@
+<p class="api-bar no-print">
+  This website uses a free fake API:
+  <a [href]="apiLink" target="_blank" rel="noopener">{{ apiLink }}</a>
+</p>
+<header class="site-header no-print">
+  <a class="logo" routerLink="/home">
+    <span class="logo-text">Nova Store</span>
+  </a>
+
+  <nav class="main-nav">
+    <a routerLink="/home" routerLinkActive="active">Home</a>
+    <a routerLink="/products" [queryParams]="{ type: 'laptop' }" routerLinkActive="active">
+      Laptops
+    </a>
+    <a routerLink="/products" [queryParams]="{ type: 'tablet' }" routerLinkActive="active">
+      Tablets
+    </a>
+    <a routerLink="/products" [queryParams]="{ type: 'accessory' }" routerLinkActive="active">
+      Accessories
+    </a>
+    @if (auth.isLoggedIn()) {
+      <a routerLink="/orders" routerLinkActive="active">
+        {{ auth.isAdmin() ? 'Orders' : 'My orders' }}
+      </a>
+    }
+    @if (auth.isAdmin()) {
+      <a routerLink="/add" routerLinkActive="active">Add item</a>
+      <a routerLink="/admin" routerLinkActive="active">Admin</a>
+    }
+    <a routerLink="/about" routerLinkActive="active">About</a>
+    <a routerLink="/contact" routerLinkActive="active">Contact</a>
+  </nav>
+
+  @if (auth.isLoggedIn()) {
+    <a class="user" routerLink="/account">{{ auth.getEmail() }}</a>
+    <button (click)="logout()">Log out</button>
+  } @else {
+    <a class="cart-link" routerLink="/login">Log in</a>
+  }
+
+  <!-- The Admin does not buy, so the cart is only for visitors and customers. -->
+  @if (!auth.isAdmin()) {
+    <a class="cart-link" routerLink="/cart" routerLinkActive="active">
+      Cart
+      @if (auth.isLoggedIn() && cart.totalItems() > 0) {
+        <span class="cart-count">{{ cart.totalItems() }}</span>
+      }
+    </a>
+  }
+</header>
+
+<div class="print-letterhead print-only">
+  <strong>Nova Store</strong>
+  <span>Street 271, Phnom Penh &middot; +855 12 345 678 &middot; hello&#64;novastore.example</span>
+</div>
+
+<main class="page">
+  <router-outlet></router-outlet>
+</main>
+
+<footer class="site-footer no-print">
+  Nova Store, a class project.
+</footer>

@@ -1,0 +1,185 @@
+@if (product) {
+  <a class="back no-print" routerLink="/products">&larr; Back to the shop</a>
+
+  @if (!isEditing) {
+    <div class="detail">
+      <div class="detail-img">
+        <app-product-image [color]="product.color" [type]="product.type" [image]="mainPhoto"
+          [name]="product.name"></app-product-image>
+        @if (service.photosOf(product).length > 1) {
+          <div class="small-photos no-print">
+            @for (photo of service.photosOf(product); track $index) {
+              <button type="button" [class.chosen]="photo === mainPhoto" (click)="mainPhoto = photo"
+                [attr.aria-label]="'Show photo ' + ($index + 1)">
+                <img [src]="photo" alt="" />
+              </button>
+            }
+          </div>
+        }
+      </div>
+
+      <div class="detail-info">
+        <span class="brand">{{ product.brand }} &middot; {{ product.category }}</span>
+        <h1>{{ product.name }}</h1>
+        <p class="price">
+          @if (service.discountOf(product) > 0) {
+            <s class="old-price">$ {{ fullPrice() | number: '1.2-2' }}</s>
+          }
+          $ {{ currentPrice() | number: '1.2-2' }}
+          @if (service.discountOf(product) > 0) {
+            <span class="sale">{{ product.discount }}% off</span>
+          }
+        </p>
+        <p class="desc">{{ product.description }}</p>
+
+        <h2 class="spec-title">Specification</h2>
+        <dl class="specs">
+          @if (product.cpu) {
+            <dt>Processor</dt>
+            <dd>{{ product.cpu }}</dd>
+          }
+          @if (product.ram) {
+            <dt>Memory</dt>
+            <dd>{{ product.ram }}</dd>
+          }
+          @if (product.storage) {
+            <dt>Storage</dt>
+            <dd>{{ product.storage }}</dd>
+          }
+          @if (product.display) {
+            <dt>Display</dt>
+            <dd>{{ product.display }}</dd>
+          }
+          <dt>Options</dt>
+          <dd>{{ product.variants.join(', ') || 'Standard only' }}</dd>
+          <dt>In stock</dt>
+          <dd>{{ product.stock }} unit(s)</dd>
+        </dl>
+
+        <div class="variant-block no-print">
+          <label>Choose an option</label>
+          <div class="variant-list">
+            @for (variant of product.variants; track variant) {
+              <button
+                type="button"
+                class="variant-btn"
+                [class.chosen]="selectedVariant === variant"
+                (click)="chooseVariant(variant)">
+                {{ variant }}
+              </button>
+            } @empty {
+              <span class="muted">Only the standard build is available.</span>
+            }
+          </div>
+        </div>
+
+        @if (!auth.isAdmin()) {
+          <div class="buy-row no-print">
+            <div class="qty">
+              <label for="qty">Quantity</label>
+              <input id="qty" type="number" min="1" [max]="product.stock" [(ngModel)]="quantity" name="quantity" />
+            </div>
+            <button class="btn-primary buy" [disabled]="product.stock <= 0" (click)="addToCart()">
+              {{ auth.isLoggedIn() ? 'Add to cart' : 'Log in to buy' }}
+            </button>
+          </div>
+        }
+
+        @if (message) {
+          <p class="message no-print">{{ message }}</p>
+        }
+
+        <div class="admin-row no-print">
+          <button (click)="printSpecSheet()">Print spec sheet</button>
+          @if (auth.isAdmin()) {
+            <button (click)="startEdit()">Edit item</button>
+            <button class="btn-danger" (click)="deleteProduct()">Delete item</button>
+          }
+        </div>
+
+        <p class="print-only print-date">Spec sheet printed on {{ printedOn.toLocaleString() }}</p>
+      </div>
+    </div>
+  } @else {
+    <div class="edit card">
+      <h2>Edit item</h2>
+
+      <div class="form-grid">
+        <div>
+          <label for="e-name">Name</label>
+          <input id="e-name" type="text" [(ngModel)]="editModel!.name" name="name" />
+        </div>
+        <div>
+          <label for="e-brand">Brand</label>
+          <input id="e-brand" type="text" [(ngModel)]="editModel!.brand" name="brand" />
+        </div>
+        <div>
+          <label for="e-price">Price ($)</label>
+          <input id="e-price" type="number" [(ngModel)]="editModel!.price" name="price" />
+        </div>
+        <div>
+          <label for="e-discount">Discount (%)</label>
+          <input id="e-discount" type="number" min="0" max="99" [(ngModel)]="editModel!.discount" name="discount" />
+        </div>
+        <div>
+          <label for="e-category">Category</label>
+          <input id="e-category" type="text" [(ngModel)]="editModel!.category" name="category" />
+        </div>
+        <div>
+          <label for="e-cpu">Processor</label>
+          <input id="e-cpu" type="text" [(ngModel)]="editModel!.cpu" name="cpu" />
+        </div>
+        <div>
+          <label for="e-ram">Memory</label>
+          <input id="e-ram" type="text" [(ngModel)]="editModel!.ram" name="ram" />
+        </div>
+        <div>
+          <label for="e-storage">Storage</label>
+          <input id="e-storage" type="text" [(ngModel)]="editModel!.storage" name="storage" />
+        </div>
+        <div>
+          <label for="e-display">Display</label>
+          <input id="e-display" type="text" [(ngModel)]="editModel!.display" name="display" />
+        </div>
+        <div class="full">
+          <label for="photo-files">Photos (up to 5)</label>
+          <app-photo-picker [photos]="editPhotos"></app-photo-picker>
+        </div>
+        <div>
+          <label for="e-color">Colour</label>
+          <input id="e-color" type="text" [(ngModel)]="editModel!.color" name="color" />
+        </div>
+        <div>
+          <label for="e-stock">Stock</label>
+          <input id="e-stock" type="number" [(ngModel)]="editModel!.stock" name="stock" />
+        </div>
+        <div class="full">
+          <label for="e-variants">Options (separate with a comma)</label>
+          <input id="e-variants" type="text" [(ngModel)]="variantsText" name="variants" />
+        </div>
+        <div class="full">
+          <label for="e-desc">Description</label>
+          <textarea
+            id="e-desc"
+            rows="3"
+            [(ngModel)]="editModel!.description"
+            name="description"></textarea>
+        </div>
+      </div>
+
+      @if (editError) {
+        <p class="error">{{ editError }}</p>
+      }
+      <div class="edit-actions">
+        <button class="btn-primary" (click)="saveEdit()">Save changes</button>
+        <button (click)="cancelEdit()">Cancel</button>
+      </div>
+    </div>
+  }
+} @else {
+  <div class="not-found card">
+    <h1>Item not found</h1>
+    <p class="muted">This item may have been deleted.</p>
+    <a routerLink="/products">Go back to the shop</a>
+  </div>
+}

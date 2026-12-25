@@ -1,0 +1,83 @@
+@if (placedOrder !== null) {
+  <div class="card done">
+    <h1>Order placed</h1>
+    <p>
+      Thank you, {{ placedOrder.shipping!.fullName }}. Your order number is
+      <strong>{{ placedOrder.invoiceNo }}</strong>.
+    </p>
+    <p class="muted">Total $ {{ placedOrder.total | number: '1.2-2' }}, {{ placedOrder.payment }}</p>
+    <p><a routerLink="/orders">See my orders</a></p>
+    <a routerLink="/products">Keep shopping</a>
+  </div>
+} @else if (cart.items().length === 0) {
+  <div class="card done">
+    <h1>Your cart is empty</h1>
+    <a routerLink="/products">Browse the shop</a>
+  </div>
+} @else {
+  <h1>Checkout</h1>
+  <form class="layout" (ngSubmit)="placeOrder()">
+    <section class="card box">
+      <h2>Delivery details</h2>
+      <div class="fields">
+        <div>
+          <label for="c-name">Full name</label>
+          <input id="c-name" type="text" name="fullName" autocomplete="name" [(ngModel)]="shipping.fullName" />
+        </div>
+        <div>
+          <label for="c-phone">Phone</label>
+          <input id="c-phone" type="tel" name="phone" autocomplete="tel" placeholder="012 345 678"
+            [(ngModel)]="shipping.phone" />
+        </div>
+        <div class="full">
+          <label for="c-address">Address</label>
+          <input id="c-address" type="text" name="address" placeholder="House number and street"
+            [(ngModel)]="shipping.address" />
+        </div>
+        <div class="full">
+          <label for="c-city">City or province</label>
+          <input id="c-city" type="text" name="city" [(ngModel)]="shipping.city" />
+        </div>
+        <div class="full">
+          <label for="c-note">Note (optional)</label>
+          <textarea id="c-note" rows="2" name="note" [(ngModel)]="shipping.note"></textarea>
+        </div>
+      </div>
+
+      <h2>Payment</h2>
+      @for (method of paymentMethods; track method) {
+        <label class="choice">
+          <input type="radio" name="payment" [value]="method" [(ngModel)]="payment" />
+          {{ method }}
+        </label>
+      }
+      @if (payment === 'Card (demo)') {
+        <p class="muted small">This is a demo. We do not ask for a card number, and nothing is charged.</p>
+      }
+    </section>
+
+    <aside class="card box">
+      <h2>Your order</h2>
+      @for (item of cart.items(); track $index) {
+        <div class="row">
+          <span>{{ item.quantity }} x {{ item.name }}</span>
+          <span>$ {{ item.price * item.quantity | number: '1.2-2' }}</span>
+        </div>
+      }
+      <div class="row muted">
+        <span>VAT (10%)</span><span>$ {{ cart.vat() | number: '1.2-2' }}</span>
+      </div>
+      <div class="row muted">
+        <span>Delivery</span><span>$ {{ cart.shippingFee | number: '1.2-2' }}</span>
+      </div>
+      <div class="row total">
+        <span>Total</span><span>$ {{ cart.grandTotal() | number: '1.2-2' }}</span>
+      </div>
+      @if (error) {
+        <p class="error">{{ error }}</p>
+      }
+      <button type="submit" class="btn-primary wide">Place order</button>
+      <a routerLink="/cart">Back to cart</a>
+    </aside>
+  </form>
+}

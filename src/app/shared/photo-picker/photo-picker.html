@@ -1,0 +1,25 @@
+<div class="photos">
+  @for (photo of photos; track $index) {
+    <div class="photo">
+      <img [src]="photo" alt="Product photo" />
+      @if ($index === 0) {
+        <span class="main">Main photo</span>
+      } @else {
+        <button type="button" (click)="makeMain($index)">Make main</button>
+      }
+      <button type="button" (click)="remove($index)">Remove</button>
+    </div>
+  }
+</div>
+@if (error) {
+  <p class="error">{{ error }}</p>
+}
+@if (photos.length < maxPhotos) {
+  <input id="photo-files" type="file" accept="image/*" multiple (change)="onFilesSelected($event)"
+    aria-label="Choose photos" />
+  <div class="link-row">
+    <input type="text" name="photoLink" [(ngModel)]="link" placeholder="or a photo address, like https://..."
+      aria-label="Photo address" />
+    <button type="button" (click)="addLink()">Add</button>
+  </div>
+}

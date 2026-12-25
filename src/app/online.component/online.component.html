@@ -1,0 +1,109 @@
+<h1>Online products</h1>
+<p class="muted">Loaded live from the DummyJSON API. {{ totalCount }} item(s) found.</p>
+
+<form class="card filters" (ngSubmit)="applyFilters()">
+  <div>
+    <label for="o-search">Search</label>
+    <input id="o-search" type="text" name="search" [(ngModel)]="search" />
+  </div>
+  <div>
+    <label for="o-category">Category</label>
+    <select id="o-category" name="category" [(ngModel)]="categoryId">
+      <option [ngValue]="null">All</option>
+      @for (category of categories; track category.id) {
+        <option [ngValue]="category.id">{{ category.name }}</option>
+      }
+    </select>
+  </div>
+  <button type="submit" class="btn-primary">Search</button>
+</form>
+
+@if (error) {
+  <p class="error">{{ error }}</p>
+}
+@if (message) {
+  <p class="success">{{ message }}</p>
+}
+@if (loading) {
+  <p class="muted">Loading...</p>
+}
+
+<div class="grid">
+  @for (product of products; track product.id) {
+    <article class="card product">
+      <div class="picture">
+        <app-product-image type="accessory" color="Grey" [image]="product.imageUrl"
+          [name]="product.name"></app-product-image>
+      </div>
+      <div class="body">
+        <span class="muted small">{{ product.categoryName }}</span>
+        <strong>{{ product.name }}</strong>
+        <span class="muted small">{{ product.description }}</span>
+        <span class="price">$ {{ product.price }}</span>
+        <div>
+          @if (!auth.isAdmin()) {
+            <button class="btn-primary" (click)="addToCart(product)">
+              {{ auth.isLoggedIn() ? 'Add to cart' : 'Log in to buy' }}
+            </button>
+          }
+          @if (auth.isAdmin()) {
+            <button (click)="startEdit(product)">Edit</button>
+            <button class="btn-danger" (click)="remove(product)">Delete</button>
+          }
+        </div>
+      </div>
+    </article>
+  } @empty {
+    @if (!loading) {
+      <p class="muted">No products to show.</p>
+    }
+  }
+</div>
+
+<div class="pager no-print">
+  <button [disabled]="page <= 1" (click)="goToPage(page - 1)">Previous</button>
+  <span>Page {{ page }} of {{ totalPages }}</span>
+  <button [disabled]="page >= totalPages" (click)="goToPage(page + 1)">Next</button>
+</div>
+
+@if (auth.isAdmin()) {
+  <form id="product-form" class="card form" (ngSubmit)="saveProduct()">
+    <h2>{{ editingId === null ? 'Add an online product' : 'Edit online product' }}</h2>
+    <div class="fields">
+      <div>
+        <label for="n-name">Name</label>
+        <input id="n-name" type="text" name="newName" [(ngModel)]="newName" />
+      </div>
+      <div>
+        <label for="n-price">Price ($)</label>
+        <input id="n-price" type="number" name="newPrice" [(ngModel)]="newPrice" />
+      </div>
+      <div>
+        <label for="n-category">Category</label>
+        <select id="n-category" name="newCategoryId" [(ngModel)]="newCategoryId">
+          <option [ngValue]="null">Choose one</option>
+          @for (category of categories; track category.id) {
+            <option [ngValue]="category.id">{{ category.name }}</option>
+          }
+        </select>
+      </div>
+      <div>
+        <label for="n-image">Photo URL (optional)</label>
+        <input id="n-image" type="text" name="newImageUrl" [(ngModel)]="newImageUrl" />
+      </div>
+      <div class="full">
+        <label for="n-description">Description</label>
+        <input id="n-description" type="text" name="newDescription" [(ngModel)]="newDescription" />
+      </div>
+    </div>
+    <p class="muted">DummyJSON accepts the change but does not keep it, so we also save it in this browser.</p>
+    <button type="submit" class="btn-primary" [disabled]="saving">Save product</button>
+    @if (editingId !== null) {
+      <button type="button" (click)="clearForm()">Cancel</button>
+    }
+  </form>
+} @else if (auth.isLoggedIn()) {
+  <p class="muted">Your account can view this page. Only Admins can make changes.</p>
+} @else {
+  <p><a routerLink="/login" [queryParams]="{ returnUrl: '/online' }">Log in</a> as an Admin to add, edit or delete online products.</p>
+}

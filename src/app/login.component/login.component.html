@@ -1,0 +1,58 @@
+<form class="card login" (ngSubmit)="submit()">
+  <h1>{{ isRegister ? 'Create an account' : 'Log in' }}</h1>
+  @if (isRegister) {
+    <p class="muted">With a free account you can:</p>
+    <ul>
+      <li>Add products to your own cart</li>
+      <li>Place orders and print the invoice</li>
+      <li>See the orders you placed before</li>
+    </ul>
+  } @else {
+    <p class="muted">Log in to add products to your cart and place orders.</p>
+  }
+
+  @if (error) {
+    <p class="error">{{ error }}</p>
+  }
+
+  @if (!isRegister && savedLogins.length > 0) {
+    <div class="saved">
+      <span class="muted small">Saved accounts</span>
+      @for (login of savedLogins; track login.email) {
+        <button type="button" [class.chosen]="login.email === email" (click)="useSavedLogin(login)">
+          {{ login.email }}
+        </button>
+      }
+    </div>
+  }
+  @if (isRegister) {
+    <p class="muted small">Class demo: your account is saved in this browser. Use a practice password, not a real one.</p>
+  }
+
+  <div class="field">
+    <label for="email">{{ isRegister ? 'Email' : 'Email or DummyJSON username' }}</label>
+    <input id="email" type="text" name="email" autocomplete="username" autocapitalize="none" [(ngModel)]="email" />
+  </div>
+
+  <div class="field">
+    <label for="password">Password</label>
+    <input id="password" type="password" name="password" [(ngModel)]="password"
+      [attr.autocomplete]="isRegister ? 'new-password' : 'current-password'" />
+  </div>
+
+  <label class="remember">
+    <input type="checkbox" name="remember" [(ngModel)]="remember" />
+    Remember my password on this computer
+  </label>
+  @if (remember) {
+    <p class="muted small">Only use this on your own computer. The password is saved without encryption.</p>
+  }
+
+  <button type="submit" class="btn-primary wide" [disabled]="busy">
+    {{ busy ? 'Please wait...' : (isRegister ? 'Create account' : 'Log in') }}
+  </button>
+
+  <button type="button" class="wide" (click)="switchMode()">
+    {{ isRegister ? 'I already have an account' : 'I need an account' }}
+  </button>
+</form>

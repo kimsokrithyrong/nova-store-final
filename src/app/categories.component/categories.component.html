@@ -1,0 +1,56 @@
+<h1>Online categories</h1>
+<p class="muted">Loaded from the DummyJSON API. Changes by the Admin are saved in this browser.</p>
+
+@if (error) {
+  <p class="error">{{ error }}</p>
+}
+@if (message) {
+  <p class="success">{{ message }}</p>
+}
+
+@if (auth.isAdmin()) {
+  <form class="card form" (ngSubmit)="save()">
+    <h2>{{ editId === null ? 'Add a category' : 'Edit category' }}</h2>
+    <div class="fields">
+      <div>
+        <label for="cat-name">Name</label>
+        <input id="cat-name" type="text" name="name" [(ngModel)]="name" />
+      </div>
+      <div>
+        <label for="cat-description">Description</label>
+        <input id="cat-description" type="text" name="description" [(ngModel)]="description" />
+      </div>
+    </div>
+    <button type="submit" class="btn-primary" [disabled]="saving">Save</button>
+    @if (editId !== null) {
+      <button type="button" (click)="clearForm()">Cancel</button>
+    }
+  </form>
+} @else if (auth.isLoggedIn()) {
+  <p class="muted">Your account can view this page. Only Admins can make changes.</p>
+} @else {
+  <p><a routerLink="/login" [queryParams]="{ returnUrl: '/categories' }">Log in</a> as an Admin to add, edit or delete.</p>
+}
+
+@if (loading) {
+  <p class="muted">Loading...</p>
+}
+
+<div class="card list">
+  @for (category of categories; track category.id) {
+    <div class="line">
+      <div class="text">
+        <strong>{{ category.name }}</strong>
+        <span class="muted">{{ category.description }}</span>
+      </div>
+      @if (auth.isAdmin()) {
+        <button (click)="startEdit(category)">Edit</button>
+        <button class="btn-danger" (click)="remove(category)">Delete</button>
+      }
+    </div>
+  } @empty {
+    @if (!loading) {
+      <p class="line muted">No categories to show.</p>
+    }
+  }
+</div>

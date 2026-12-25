@@ -1,0 +1,122 @@
+<div class="cart-head">
+  <h1>Your cart</h1>
+  <div class="invoice-meta print-only">
+    <span><strong>Invoice no:</strong> {{ cart.invoiceNo }}</span>
+    <span><strong>Date:</strong> {{ invoiceDate.toLocaleString() }}</span>
+  </div>
+</div>
+
+@if (cart.items().length === 0) {
+  <div class="empty card">
+    <h2>Nothing here yet</h2>
+    <p class="muted">Pick a laptop, a tablet or an accessory and it will show up on this page.</p>
+    <a class="btn-link" routerLink="/products">Browse the shop</a>
+  </div>
+} @else {
+  <div class="cart-layout">
+    <div class="items no-print">
+      @for (item of cart.items(); track item.source + '-' + item.productId + '-' + item.variant) {
+        <article class="card item">
+          <div class="item-img">
+            <app-product-image [color]="item.color" [type]="item.type" [image]="item.image"
+              [name]="item.name"></app-product-image>
+          </div>
+
+          <div class="item-info">
+            <span class="brand">{{ item.brand }}</span>
+            @if (item.source === 'shop') {
+              <a class="name" [routerLink]="['/products/detail', item.productId]">{{ item.name }}</a>
+            } @else {
+              <a class="name" routerLink="/online">{{ item.name }}</a>
+            }
+            <span class="muted small">{{ item.variant }}</span>
+            <span class="unit">$ {{ item.price | number: '1.2-2' }} each</span>
+          </div>
+
+          <div class="item-qty">
+            <button (click)="decrease(item)" aria-label="Remove one">&minus;</button>
+            <span class="qty-num">{{ item.quantity }}</span>
+            <button [disabled]="!cart.canIncrease(item)" (click)="increase(item)" aria-label="Add one">+</button>
+          </div>
+
+          <div class="item-total">
+            <span class="line-total">$ {{ item.price * item.quantity | number: '1.2-2' }}</span>
+            <button class="btn-danger small" (click)="remove(item)">Remove</button>
+          </div>
+        </article>
+      }
+
+      <button class="clear" (click)="clear()">Empty the cart</button>
+    </div>
+
+    <!-- Paper version: a proper invoice table -->
+    <table class="print-only invoice-table">
+      <thead>
+        <tr>
+          <th>Product</th>
+          <th>Option</th>
+          <th>Qty</th>
+          <th>Unit price</th>
+          <th>Amount</th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (item of cart.items(); track item.source + '-' + item.productId + '-' + item.variant) {
+          <tr>
+            <td>{{ item.brand }} {{ item.name }}</td>
+            <td>{{ item.variant }}</td>
+            <td>{{ item.quantity }}</td>
+            <td>$ {{ item.price | number: '1.2-2' }}</td>
+            <td>$ {{ item.price * item.quantity | number: '1.2-2' }}</td>
+          </tr>
+        }
+      </tbody>
+      <tfoot>
+        <tr>
+          <td colspan="4">Subtotal</td>
+          <td>$ {{ cart.totalPrice() | number: '1.2-2' }}</td>
+        </tr>
+        <tr>
+          <td colspan="4">VAT (10%)</td>
+          <td>$ {{ cart.vat() | number: '1.2-2' }}</td>
+        </tr>
+        <tr>
+          <td colspan="4">Delivery</td>
+          <td>$ {{ cart.shippingFee | number: '1.2-2' }}</td>
+        </tr>
+        <tr class="grand">
+          <td colspan="4"><strong>Total due</strong></td>
+          <td><strong>$ {{ cart.grandTotal() | number: '1.2-2' }}</strong></td>
+        </tr>
+      </tfoot>
+    </table>
+
+    <div class="signature print-only">
+      <div><span class="sig-line"></span>Customer signature</div>
+      <div><span class="sig-line"></span>For Nova Store</div>
+    </div>
+
+    <aside class="card summary no-print">
+      <h2>Summary</h2>
+      <div class="row">
+        <span>Items ({{ cart.totalItems() }})</span>
+        <span>$ {{ cart.totalPrice() | number: '1.2-2' }}</span>
+      </div>
+      <div class="row">
+        <span>VAT (10%)</span>
+        <span>$ {{ cart.vat() | number: '1.2-2' }}</span>
+      </div>
+      <div class="row">
+        <span>Delivery</span>
+        <span>$ {{ cart.shippingFee | number: '1.2-2' }}</span>
+      </div>
+      <div class="row total">
+        <span>Total</span>
+        <span>$ {{ cart.grandTotal() | number: '1.2-2' }}</span>
+      </div>
+      <a class="btn-primary checkout" routerLink="/checkout">Go to checkout</a>
+      <button class="print-btn" (click)="printInvoice()">Print invoice</button>
+      <p class="muted small">Your cart is stored in this browser only.</p>
+    </aside>
+  </div>
+}

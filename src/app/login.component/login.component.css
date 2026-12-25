@@ -1,0 +1,46 @@
+.login {
+  max-width: 400px;
+  margin: 20px auto;
+  padding: 26px;
+}
+
+.field {
+  margin-bottom: 14px;
+}
+
+.wide {
+  width: 100%;
+  margin-top: 8px;
+}
+
+.small {
+  font-size: 13px;
+}
+
+.saved {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-bottom: 16px;
+}
+
+.saved button {
+  text-align: left;
+  overflow-wrap: anywhere;
+}
+
+.saved .chosen {
+  border-color: #1f5fa8;
+  color: #1f5fa8;
+}
+
+.remember {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.remember input {
+  width: auto;
+  margin: 0;
+}

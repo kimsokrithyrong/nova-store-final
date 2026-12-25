@@ -1,0 +1,51 @@
+.order {
+  padding: 18px 20px;
+  margin-top: 16px;
+}
+
+.order-head {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  padding-bottom: 10px;
+  border-bottom: 1px solid #eee;
+}
+
+.order-head .muted {
+  margin-left: 10px;
+  font-size: 14px;
+}
+
+.email {
+  overflow-wrap: anywhere;
+}
+
+.row {
+  display: flex;
+  justify-content: space-between;
+  gap: 20px;
+  padding: 8px 0 0;
+  font-size: 14px;
+}
+
+.row span:last-child {
+  white-space: nowrap;
+}
+
+.total {
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.empty {
+  margin-top: 16px;
+  padding: 40px 24px;
+  text-align: center;
+}
+
+.ship {
+  margin: 8px 0;
+  font-size: 13px;
+  overflow-wrap: anywhere;
+}

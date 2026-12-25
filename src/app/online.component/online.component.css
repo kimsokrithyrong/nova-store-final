@@ -1,0 +1,72 @@
+.filters {
+  display: grid;
+  grid-template-columns: 2fr 1fr auto;
+  align-items: end;
+  gap: 16px;
+  padding: 16px;
+  margin: 16px 0 20px;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 18px;
+}
+
+.product {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.picture {
+  background: #f2f2f2;
+  padding: 20px 16px;
+}
+
+.body {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 14px 16px 16px;
+}
+
+.body button {
+  margin: 8px 8px 0 0;
+}
+
+.small {
+  font-size: 13px;
+}
+
+.price {
+  font-size: 18px;
+  font-weight: 700;
+  color: #1f5fa8;
+}
+
+.form {
+  padding: 20px;
+}
+
+.form button {
+  margin-top: 16px;
+}
+
+.fields {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+
+.full {
+  grid-column: 1 / -1;
+}
+
+@media (max-width: 700px) {
+  .filters,
+  .grid,
+  .fields {
+    grid-template-columns: 1fr;
+  }
+}

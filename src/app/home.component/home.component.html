@@ -1,0 +1,87 @@
+<section class="hero">
+  <div class="hero-text">
+    <h1>Computers built for the way you work</h1>
+    <p>
+      Laptops, tablets and accessories from Apple, Asus, Dell, Lenovo, Samsung and more. Pick what you need, add it to the cart, and print the invoice when you are ready.
+    </p>
+    <div class="hero-actions">
+      <button class="btn-primary" (click)="goTo('laptop')">Shop laptops</button>
+      <button class="btn-primary" (click)="goTo('tablet')">Shop tablets</button>
+      <a class="link-btn" routerLink="/products" [queryParams]="{ type: 'accessory' }">
+        {{ accessoryCount() }} accessories
+      </a>
+    </div>
+  </div>
+  <div class="hero-image">
+    <app-product-image color="Silver" type="laptop"
+      image="assets/laptops/dell-xps-13.jpg"
+      name="Dell XPS 13"></app-product-image>
+    <app-product-image color="White" type="accessory"
+      image="assets/accessories/airpods-max.jpg"
+      name="AirPods Max"></app-product-image>
+  </div>
+</section>
+
+<section class="featured">
+  <div class="featured-head">
+    <h2>Laptops at the best price</h2>
+    <a routerLink="/products" [queryParams]="{ type: 'laptop' }">
+      See all {{ laptopCount() }} laptops
+    </a>
+  </div>
+
+  <div class="grid">
+    @for (item of featuredLaptops(); track item.id) {
+      <a class="card mini" [routerLink]="['/products/detail', item.id]">
+        <div class="mini-img">
+          <app-product-image [color]="item.color" [type]="item.type" [image]="item.image"
+            [name]="item.name"></app-product-image>
+        </div>
+        <div class="mini-body">
+          <span class="brand">{{ item.brand }}</span>
+          <span class="name">{{ item.name }}</span>
+          <span class="price">
+            @if (service.discountOf(item) > 0) {
+              <s class="old-price">$ {{ item.price | number: '1.2-2' }}</s>
+            }
+            $ {{ service.salePrice(item) | number: '1.2-2' }}
+          </span>
+        </div>
+      </a>
+    } @empty {
+      <p class="muted">No laptops yet. Add one from the "Add item" page.</p>
+    }
+  </div>
+</section>
+
+<section class="featured">
+  <div class="featured-head">
+    <h2>Tablets at the best price</h2>
+    <a routerLink="/products" [queryParams]="{ type: 'tablet' }">
+      See all {{ tabletCount() }} tablets
+    </a>
+  </div>
+
+  <div class="grid">
+    @for (item of featuredTablets(); track item.id) {
+      <a class="card mini" [routerLink]="['/products/detail', item.id]">
+        <div class="mini-img">
+          <app-product-image [color]="item.color" [type]="item.type" [image]="item.image"
+            [name]="item.name"></app-product-image>
+        </div>
+        <div class="mini-body">
+          <span class="brand">{{ item.brand }}</span>
+          <span class="name">{{ item.name }}</span>
+          <span class="price">
+            @if (service.discountOf(item) > 0) {
+              <s class="old-price">$ {{ item.price | number: '1.2-2' }}</s>
+            }
+            $ {{ service.salePrice(item) | number: '1.2-2' }}
+          </span>
+        </div>
+      </a>
+    } @empty {
+      <p class="muted">No tablets yet. Add one from the "Add item" page.</p>
+    }
+  </div>
+</section>

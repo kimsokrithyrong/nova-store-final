@@ -1,0 +1,192 @@
+<div class="list-head">
+  <div>
+    <h1>{{ heading() }}</h1>
+    <p class="muted">{{ filteredProducts().length }} item(s) found</p>
+    <p class="print-only print-date">Price list printed on {{ printedOn.toLocaleString() }}</p>
+  </div>
+  <div class="head-buttons no-print">
+    <button (click)="printPriceList()">Print price list</button>
+    @if (auth.isAdmin()) {
+      <button (click)="resetShop()" title="Put back the original products">Reset shop data</button>
+    }
+  </div>
+</div>
+
+<div class="type-tabs no-print">
+  <a routerLink="/products" [queryParams]="{ type: 'all' }" [class.on]="typeFilter() === 'all'">
+    All
+  </a>
+  <a
+    routerLink="/products"
+    [queryParams]="{ type: 'laptop' }"
+    [class.on]="typeFilter() === 'laptop'">
+    Laptops
+  </a>
+  <a
+    routerLink="/products"
+    [queryParams]="{ type: 'tablet' }"
+    [class.on]="typeFilter() === 'tablet'">
+    Tablets
+  </a>
+  <a
+    routerLink="/products"
+    [queryParams]="{ type: 'accessory' }"
+    [class.on]="typeFilter() === 'accessory'">
+    Accessories
+  </a>
+</div>
+
+<div class="filters card no-print">
+  <div class="filter-field grow">
+    <label for="search">Search</label>
+    <input
+      id="search"
+      type="text"
+      [ngModel]="searchTerm()"
+      (ngModelChange)="setSearchTerm($event)"
+      placeholder="Name, brand, category or CPU" />
+  </div>
+
+  <div class="filter-field">
+    <label for="brand">Brand</label>
+    <select id="brand" [ngModel]="selectedBrand()" (ngModelChange)="setSelectedBrand($event)">
+      @for (b of brands(); track b) {
+        <option [value]="b">{{ b }}</option>
+      }
+    </select>
+  </div>
+
+  <div class="filter-field price-box">
+    <label for="min">Min price</label>
+    <input id="min" type="number" min="0" [ngModel]="minPrice" (ngModelChange)="setMinPrice($event)" />
+  </div>
+
+  <div class="filter-field price-box">
+    <label for="max">Max price</label>
+    <input id="max" type="number" min="0" [ngModel]="maxPrice" (ngModelChange)="setMaxPrice($event)" />
+  </div>
+
+  <div class="filter-field">
+    <label for="sort">Sort by</label>
+    <select id="sort" [ngModel]="sortBy()" (ngModelChange)="setSortBy($event)">
+      <option value="name">Name (A&ndash;Z)</option>
+      <option value="price-low">Price (low to high)</option>
+      <option value="price-high">Price (high to low)</option>
+    </select>
+  </div>
+</div>
+
+@if (addedMessage()) {
+  <p class="toast no-print">{{ addedMessage() }}</p>
+}
+
+<div class="grid no-print">
+  @for (item of pagedProducts(); track item.id) {
+    <article class="card product">
+      <a class="product-img" [routerLink]="['/products/detail', item.id]">
+        <app-product-image [color]="item.color" [type]="item.type" [image]="item.image"
+          [name]="item.name"></app-product-image>
+      </a>
+
+      <div class="product-body">
+        <span class="brand">{{ item.brand }} &middot; {{ item.category }}</span>
+        <a class="name" [routerLink]="['/products/detail', item.id]">{{ item.name }}</a>
+        @if (specLine(item)) {
+          <span class="spec">{{ specLine(item) }}</span>
+        }
+
+        <div class="price-row">
+          <span class="price">
+            @if (service.discountOf(item) > 0) {
+              <s class="old-price">$ {{ item.price | number: '1.2-2' }}</s>
+            }
+            $ {{ service.salePrice(item) | number: '1.2-2' }}
+            @if (service.discountOf(item) > 0) {
+              <span class="sale">-{{ item.discount }}%</span>
+            }
+          </span>
+          @if (item.stock > 0) {
+            <span class="stock in">{{ item.stock }} in stock</span>
+          } @else {
+            <span class="stock out">Sold out</span>
+          }
+        </div>
+
+        @if (productToDeleteId() === item.id) {
+          <div class="confirm">
+            <span>Delete this item?</span>
+            <button class="btn-danger" (click)="deleteProduct(item.id)">Yes, delete</button>
+            <button (click)="cancelDelete()">Keep</button>
+          </div>
+        } @else {
+          <div class="actions">
+            @if (!auth.isAdmin()) {
+              <div class="amount">
+                <button [disabled]="amountOf(item) <= 1" (click)="changeAmount(item, -1)" aria-label="One less">&minus;</button>
+                <span>{{ amountOf(item) }}</span>
+                <button [disabled]="amountOf(item) >= item.stock" (click)="changeAmount(item, 1)" aria-label="One more">+</button>
+              </div>
+              <button class="btn-primary" [disabled]="item.stock <= 0" (click)="quickAdd(item)">
+                {{ auth.isLoggedIn() ? 'Add to cart' : 'Log in to buy' }}
+              </button>
+            }
+            <a class="details" [routerLink]="['/products/detail', item.id]">Details</a>
+            @if (auth.isAdmin()) {
+              <button class="btn-danger small" (click)="promptDelete(item.id)">Delete</button>
+            }
+          </div>
+        }
+      </div>
+    </article>
+  } @empty {
+    <div class="empty card">
+      <h2>Nothing matches your search</h2>
+      <p class="muted">Try another word, or choose "All" in the brand filter.</p>
+    </div>
+  }
+</div>
+
+<div class="pager no-print">
+  <select aria-label="Products on each page" [ngModel]="pageSize" (ngModelChange)="setPageSize($event)">
+    <option [ngValue]="9">9 per page</option>
+    <option [ngValue]="18">18 per page</option>
+    <option [ngValue]="36">36 per page</option>
+  </select>
+  <button [disabled]="page() === 1" (click)="goToPage(1)">First</button>
+  <button [disabled]="page() === 1" (click)="goToPage(page() - 1)">Previous</button>
+  <span>Page {{ page() }} of {{ totalPages() }}</span>
+  <button [disabled]="page() === totalPages()" (click)="goToPage(page() + 1)">Next</button>
+  <button [disabled]="page() === totalPages()" (click)="goToPage(totalPages())">Last</button>
+</div>
+
+<!-- Paper version: a plain price list table -->
+<table class="print-only price-table">
+  <thead>
+    <tr>
+      <th>#</th>
+      <th>Product</th>
+      <th>Brand</th>
+      <th>Specification</th>
+      <th>Stock</th>
+      <th>Price</th>
+    </tr>
+  </thead>
+  <tbody>
+    @for (item of filteredProducts(); track item.id) {
+      <tr>
+        <td>{{ item.id }}</td>
+        <td>{{ item.name }}</td>
+        <td>{{ item.brand }}</td>
+        <td>{{ specLine(item) || item.category }}</td>
+        <td>{{ item.stock }}</td>
+        <td>$ {{ service.salePrice(item) | number: '1.2-2' }}</td>
+      </tr>
+    }
+  </tbody>
+  <tfoot>
+    <tr>
+      <td colspan="4"><strong>Total stock value</strong></td>
+      <td colspan="2"><strong>$ {{ shownStockValue() | number: '1.2-2' }}</strong></td>
+    </tr>
+  </tfoot>
+</table>
