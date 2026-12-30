@@ -1,0 +1,70 @@
+<div class="head">
+  <h1>Dashboard</h1>
+  <div class="shortcuts">
+    <a class="shortcut" routerLink="/products">Manage products</a>
+    <a class="shortcut main" routerLink="/add">Add item</a>
+  </div>
+</div>
+
+<div class="numbers">
+  <a class="card number" routerLink="/products"><strong>{{ products.products.length }}</strong> products</a>
+  <a class="card number" routerLink="/orders"><strong>{{ orders.length }}</strong> orders</a>
+  <a class="card number" routerLink="/orders">
+    <strong>$ {{ totalSales() | number: '1.2-2' }}</strong> total sales
+  </a>
+  <div class="card number"><strong>{{ users.length }}</strong> users</div>
+</div>
+
+@if (error || products.error) {
+  <p class="error">{{ error || products.error }}</p>
+}
+@if (message) {
+  <p class="success">{{ message }}</p>
+}
+
+<section class="card box">
+  <div class="head">
+    <h2>Newest orders</h2>
+    <a routerLink="/orders">See all orders</a>
+  </div>
+  @for (order of newestOrders(); track order.invoiceNo) {
+    <div class="line">
+      <strong>{{ order.invoiceNo }}</strong>
+      <span class="text">{{ order.email }}</span>
+      <span class="muted date">{{ order.date | date: 'd MMM y, HH:mm' }}</span>
+      <span>$ {{ order.total | number: '1.2-2' }}</span>
+      <span class="status" [class.done]="order.status === 'Delivered'">{{ order.status }}</span>
+    </div>
+  } @empty {
+    <p class="muted">No orders yet.</p>
+  }
+</section>
+
+<section class="card box">
+  <h2>Users</h2>
+  @for (user of users; track user.id) {
+    <div class="line">
+      <span class="text">{{ user.email }}</span>
+      <span class="muted">{{ user.lastLogin | date: 'd MMM y, HH:mm' }}</span>
+      @if (user.role === 'admin') {
+        <span class="muted">Admin</span>
+      } @else {
+        <button class="btn-danger" (click)="deleteUser(user)">Delete</button>
+      }
+    </div>
+  } @empty {
+    <p class="muted">No users to show.</p>
+  }
+</section>
+
+<section class="card box">
+  <h2>Low stock (3 or fewer)</h2>
+  @for (product of lowStock(); track product.id) {
+    <div class="line">
+      <a class="text" [routerLink]="['/products/detail', product.id]">{{ product.name }}</a>
+      <span>{{ product.stock }} left</span>
+    </div>
+  } @empty {
+    <p class="muted">No product is low on stock.</p>
+  }
+</section>

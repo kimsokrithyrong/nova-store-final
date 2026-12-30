@@ -1,0 +1,29 @@
+<div class="card account">
+  <h1>My account</h1>
+
+  @if (denied && !auth.isAdmin()) {
+    <p class="error">That page is only for Admins.</p>
+  }
+  @if (error) {
+    <p class="error">{{ error }}</p>
+  }
+
+  @if (auth.isLoggedIn()) {
+    <dl>
+      <dt>Email</dt>
+      <dd>{{ auth.getEmail() }}</dd>
+      <dt>Role</dt>
+      <dd>{{ auth.getRole() }}</dd>
+    </dl>
+
+    <h2>What this account can do</h2>
+    <table>
+      <tbody>
+        <tr><td>Use the cart and place orders</td><td>{{ auth.isAdmin() ? 'No' : 'Yes' }}</td></tr>
+        <tr><td>See orders</td><td>{{ auth.isAdmin() ? 'All orders' : 'Own orders' }}</td></tr>
+        <tr><td>Add, edit and delete shop items</td><td>{{ auth.isAdmin() ? 'Yes' : 'No' }}</td></tr>
+        <tr><td>See and delete customer accounts</td><td>{{ auth.isAdmin() ? 'Yes' : 'No' }}</td></tr>
+      </tbody>
+    </table>
+  }
+</div>

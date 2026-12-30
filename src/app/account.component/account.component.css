@@ -1,0 +1,36 @@
+.account {
+  max-width: 620px;
+  padding: 26px;
+}
+
+dl {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 6px 20px;
+  margin: 16px 0 24px;
+}
+
+dt {
+  color: #777;
+}
+
+dd {
+  margin: 0;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+td {
+  padding: 9px 0;
+  border-top: 1px solid #eee;
+}
+
+td:last-child {
+  text-align: right;
+  font-weight: 600;
+}

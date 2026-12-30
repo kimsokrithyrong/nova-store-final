@@ -1,0 +1,738 @@
+[
+  {
+    "id": 1,
+    "type": "laptop",
+    "name": "ASUS ROG Strix G16 (RTX 5070)",
+    "brand": "ASUS",
+    "price": 1849,
+    "category": "Gaming laptops",
+    "color": "Grey",
+    "image": "assets/laptops/asus-rog-strix-g16-rtx-5070.jpg",
+    "cpu": "AMD Ryzen 9 8940HX",
+    "ram": "16GB DDR5",
+    "storage": "1TB SSD",
+    "display": "16\" FHD+ 165Hz",
+    "variants": [
+      "Standard"
+    ],
+    "stock": 10,
+    "description": "A powerful gaming laptop, model G614PP, with an NVIDIA GeForce RTX 5070 graphics card.",
+    "discount": 0,
+    "photos": [
+      "assets/laptops/asus-rog-strix-g16-rtx-5070.jpg"
+    ]
+  },
+  {
+    "id": 2,
+    "type": "laptop",
+    "name": "ASUS ROG Zephyrus G16 (RTX 5060)",
+    "brand": "ASUS",
+    "price": 1999,
+    "category": "Gaming laptops",
+    "color": "Grey",
+    "image": "assets/laptops/asus-zephyrus-g16-rtx-5060.jpg",
+    "cpu": "Intel Core Ultra 9 285H",
+    "ram": "",
+    "storage": "",
+    "display": "16\" 2.5K OLED 240Hz",
+    "variants": [
+      "Standard"
+    ],
+    "stock": 6,
+    "description": "A thin gaming laptop with a bright OLED screen and an NVIDIA GeForce RTX 5060 graphics card.",
+    "discount": 0,
+    "photos": [
+      "assets/laptops/asus-zephyrus-g16-rtx-5060.jpg"
+    ]
+  },
+  {
+    "id": 3,
+    "type": "laptop",
+    "name": "ASUS ROG Zephyrus G16 (RTX 5070 Ti)",
+    "brand": "ASUS",
+    "price": 2599,
+    "category": "Gaming laptops",
+    "color": "Grey",
+    "image": "assets/laptops/asus-zephyrus-g16-rtx-5070ti.jpg",
+    "cpu": "Intel Core Ultra 9 285H",
+    "ram": "",
+    "storage": "",
+    "display": "16\" 2.5K OLED 240Hz",
+    "variants": [
+      "Standard"
+    ],
+    "stock": 3,
+    "description": "The faster Zephyrus G16, with an NVIDIA GeForce RTX 5070 Ti graphics card.",
+    "discount": 0,
+    "photos": [
+      "assets/laptops/asus-zephyrus-g16-rtx-5070ti.jpg"
+    ]
+  },
+  {
+    "id": 4,
+    "type": "laptop",
+    "name": "ASUS Gaming V16 (RTX 3050)",
+    "brand": "ASUS",
+    "price": 799,
+    "category": "Gaming laptops",
+    "color": "Black",
+    "image": "assets/laptops/asus-gaming-v16-rtx-3050.jpg",
+    "cpu": "Intel Core 5 210H",
+    "ram": "16GB DDR5",
+    "storage": "512GB SSD",
+    "display": "16\" WUXGA 144Hz",
+    "variants": [
+      "Standard"
+    ],
+    "stock": 12,
+    "description": "A light 16-inch laptop for study and games, with an NVIDIA GeForce RTX 3050 graphics card.",
+    "discount": 0,
+    "photos": [
+      "assets/laptops/asus-gaming-v16-rtx-3050.jpg"
+    ]
+  },
+  {
+    "id": 5,
+    "type": "laptop",
+    "name": "ASUS TUF Gaming A15 (RTX 3050)",
+    "brand": "ASUS",
+    "price": 849,
+    "category": "Gaming laptops",
+    "color": "Black",
+    "image": "assets/laptops/asus-tuf-a15-rtx-3050.jpg",
+    "cpu": "AMD Ryzen 7 7435HS",
+    "ram": "16GB DDR5",
+    "storage": "512GB SSD",
+    "display": "15.6\" FHD 144Hz",
+    "variants": [
+      "Standard"
+    ],
+    "stock": 9,
+    "description": "A strong gaming laptop for a student budget, with an NVIDIA GeForce RTX 3050 graphics card.",
+    "discount": 10,
+    "photos": [
+      "assets/laptops/asus-tuf-a15-rtx-3050.jpg"
+    ]
+  },
+  {
+    "id": 6,
+    "type": "laptop",
+    "name": "ASUS Vivobook",
+    "brand": "ASUS",
+    "price": 529,
+    "category": "Laptops",
+    "color": "Silver",
+    "image": "assets/laptops/asus-vivobook.jpg",
+    "cpu": "",
+    "ram": "",
+    "storage": "",
+    "display": "",
+    "variants": [
+      "Standard"
+    ],
+    "stock": 14,
+    "description": "A simple, light laptop for school, web browsing and documents.",
+    "discount": 0,
+    "photos": [
+      "assets/laptops/asus-vivobook.jpg"
+    ]
+  },
+  {
+    "id": 7,
+    "type": "laptop",
+    "name": "ASUS Vivobook 15",
+    "brand": "ASUS",
+    "price": 579,
+    "category": "Laptops",
+    "color": "Silver",
+    "image": "assets/laptops/asus-vivobook-15.jpg",
+    "cpu": "",
+    "ram": "",
+    "storage": "",
+    "display": "15.6\"",
+    "variants": [
+      "Standard"
+    ],
+    "stock": 11,
+    "description": "An everyday laptop with a 15.6-inch screen for study and office work.",
+    "discount": 0,
+    "photos": [
+      "assets/laptops/asus-vivobook-15.jpg"
+    ]
+  },
+  {
+    "id": 8,
+    "type": "laptop",
+    "name": "ASUS Vivobook 16",
+    "brand": "ASUS",
+    "price": 649,
+    "category": "Laptops",
+    "color": "Silver",
+    "image": "assets/laptops/asus-vivobook-16.jpg",
+    "cpu": "",
+    "ram": "",
+    "storage": "",
+    "display": "16\"",
+    "variants": [
+      "Standard"
+    ],
+    "stock": 8,
+    "description": "An everyday laptop with a big 16-inch screen, good for spreadsheets and movies.",
+    "discount": 0,
+    "photos": [
+      "assets/laptops/asus-vivobook-16.jpg"
+    ]
+  },
+  {
+    "id": 9,
+    "type": "laptop",
+    "name": "MSI Cyborg 15 (RTX 5050)",
+    "brand": "MSI",
+    "price": 1099,
+    "category": "Gaming laptops",
+    "color": "Black",
+    "image": "assets/laptops/msi-cyborg-15-rtx-5050.jpg",
+    "cpu": "Intel Core i7-13620H",
+    "ram": "16GB DDR5",
+    "storage": "",
+    "display": "15.6\" FHD 144Hz",
+    "variants": [
+      "Standard"
+    ],
+    "stock": 7,
+    "description": "A gaming laptop, model B13W, with an NVIDIA GeForce RTX 5050 graphics card and a colourful keyboard.",
+    "discount": 0,
+    "photos": [
+      "assets/laptops/msi-cyborg-15-rtx-5050.jpg"
+    ]
+  },
+  {
+    "id": 10,
+    "type": "laptop",
+    "name": "MSI Cyborg 15 (RTX 5060)",
+    "brand": "MSI",
+    "price": 1249,
+    "category": "Gaming laptops",
+    "color": "Black",
+    "image": "assets/laptops/msi-cyborg-15-rtx-5060.jpg",
+    "cpu": "Intel Core i7-13620H",
+    "ram": "16GB DDR5",
+    "storage": "1TB SSD",
+    "display": "15.6\" FHD 144Hz",
+    "variants": [
+      "Standard"
+    ],
+    "stock": 5,
+    "description": "The faster Cyborg 15, model B13W, with an NVIDIA GeForce RTX 5060 graphics card.",
+    "discount": 0,
+    "photos": [
+      "assets/laptops/msi-cyborg-15-rtx-5060.jpg"
+    ]
+  },
+  {
+    "id": 11,
+    "type": "laptop",
+    "name": "MSI Prestige 13 AI+",
+    "brand": "MSI",
+    "price": 1499,
+    "category": "Business laptops",
+    "color": "Grey",
+    "image": "assets/laptops/msi-prestige-13-ai.jpg",
+    "cpu": "Intel Core Ultra 7 355",
+    "ram": "32GB LPDDR5x",
+    "storage": "1TB SSD",
+    "display": "13.3\" 2.8K OLED",
+    "variants": [
+      "Standard"
+    ],
+    "stock": 4,
+    "description": "A business laptop, model A3MG, that weighs about 900 grams and has a sharp OLED screen.",
+    "discount": 0,
+    "photos": [
+      "assets/laptops/msi-prestige-13-ai.jpg"
+    ]
+  },
+  {
+    "id": 12,
+    "type": "laptop",
+    "name": "MSI Stealth 16 AI+ (RTX 5060)",
+    "brand": "MSI",
+    "price": 2199,
+    "category": "Gaming laptops",
+    "color": "Black",
+    "image": "assets/laptops/msi-stealth-16-ai-rtx-5060.jpg",
+    "cpu": "Intel Core Ultra 9 386H",
+    "ram": "32GB DDR5",
+    "storage": "1TB SSD",
+    "display": "16\" QHD+ OLED 240Hz",
+    "variants": [
+      "Standard"
+    ],
+    "stock": 3,
+    "description": "A thin gaming laptop, model B3W, with an NVIDIA GeForce RTX 5060 graphics card.",
+    "discount": 0,
+    "photos": [
+      "assets/laptops/msi-stealth-16-ai-rtx-5060.jpg"
+    ]
+  },
+  {
+    "id": 13,
+    "type": "mouse",
+    "name": "ASUS ROG Chakram X Origin Wireless",
+    "brand": "ASUS",
+    "price": 149,
+    "category": "Gaming mice",
+    "color": "Black",
+    "image": "assets/mouse/asus-rog-chakram-x-origin.jpg",
+    "cpu": "",
+    "ram": "Wireless, 36,000 dpi",
+    "storage": "",
+    "display": "",
+    "variants": [
+      "Standard"
+    ],
+    "stock": 8,
+    "description": "A wireless gaming mouse with a small joystick on the side for extra controls.",
+    "discount": 0,
+    "photos": [
+      "assets/mouse/asus-rog-chakram-x-origin.jpg"
+    ]
+  },
+  {
+    "id": 14,
+    "type": "mouse",
+    "name": "ASUS ROG Harpe II Ace Wireless",
+    "brand": "ASUS",
+    "price": 169.99,
+    "category": "Gaming mice",
+    "color": "Black",
+    "image": "assets/mouse/asus-rog-harpe-ii-ace.jpg",
+    "cpu": "",
+    "ram": "Wireless, 48g, 42,000 dpi",
+    "storage": "",
+    "display": "",
+    "variants": [
+      "Standard"
+    ],
+    "stock": 10,
+    "description": "A very light wireless mouse, only 48 grams, made with esports players.",
+    "discount": 0,
+    "photos": [
+      "assets/mouse/asus-rog-harpe-ii-ace.jpg"
+    ]
+  },
+  {
+    "id": 15,
+    "type": "mouse",
+    "name": "ASUS ROG Harpe Mini Core",
+    "brand": "ASUS",
+    "price": 49,
+    "category": "Gaming mice",
+    "color": "Black",
+    "image": "assets/mouse/asus-rog-harpe-mini-core.jpg",
+    "cpu": "",
+    "ram": "Wired, 52g, 12,000 dpi",
+    "storage": "",
+    "display": "",
+    "variants": [
+      "Standard"
+    ],
+    "stock": 20,
+    "description": "A small, light mouse with a cable, comfortable for claw and fingertip grips.",
+    "discount": 0,
+    "photos": [
+      "assets/mouse/asus-rog-harpe-mini-core.jpg"
+    ]
+  },
+  {
+    "id": 16,
+    "type": "mouse",
+    "name": "ASUS ROG Keris Wireless AimPoint",
+    "brand": "ASUS",
+    "price": 89,
+    "category": "Gaming mice",
+    "color": "White",
+    "image": "assets/mouse/asus-rog-keris-wireless-aimpoint.jpg",
+    "cpu": "",
+    "ram": "Wireless, 36,000 dpi",
+    "storage": "",
+    "display": "",
+    "variants": [
+      "Standard"
+    ],
+    "stock": 12,
+    "description": "A white wireless gaming mouse with a comfortable right-hand shape.",
+    "discount": 0,
+    "photos": [
+      "assets/mouse/asus-rog-keris-wireless-aimpoint.jpg"
+    ]
+  },
+  {
+    "id": 17,
+    "type": "mouse",
+    "name": "ASUS ROG Strix Impact III Wireless",
+    "brand": "ASUS",
+    "price": 59,
+    "category": "Gaming mice",
+    "color": "Black",
+    "image": "assets/mouse/asus-rog-strix-impact-iii-wireless.jpg",
+    "cpu": "",
+    "ram": "Wireless, 36,000 dpi",
+    "storage": "",
+    "display": "",
+    "variants": [
+      "Standard"
+    ],
+    "stock": 18,
+    "description": "A simple and light wireless mouse for games and daily work.",
+    "discount": 15,
+    "photos": [
+      "assets/mouse/asus-rog-strix-impact-iii-wireless.jpg"
+    ]
+  },
+  {
+    "id": 18,
+    "type": "keyboard",
+    "name": "ASUS ROG Azoth (White)",
+    "brand": "ASUS",
+    "price": 249,
+    "category": "Gaming keyboards",
+    "color": "White",
+    "image": "assets/keyboard/asus-rog-azoth-white.jpg",
+    "cpu": "",
+    "ram": "75%, wireless, mechanical",
+    "storage": "",
+    "display": "",
+    "variants": [
+      "Standard"
+    ],
+    "stock": 5,
+    "description": "A white 75% wireless mechanical keyboard, model M701, with a small OLED display.",
+    "discount": 0,
+    "photos": [
+      "assets/keyboard/asus-rog-azoth-white.jpg"
+    ]
+  },
+  {
+    "id": 19,
+    "type": "keyboard",
+    "name": "ASUS ROG Azoth (Black)",
+    "brand": "ASUS",
+    "price": 249,
+    "category": "Gaming keyboards",
+    "color": "Black",
+    "image": "assets/keyboard/asus-rog-azoth-black.jpg",
+    "cpu": "",
+    "ram": "75%, wireless, mechanical",
+    "storage": "",
+    "display": "",
+    "variants": [
+      "Standard"
+    ],
+    "stock": 7,
+    "description": "A black 75% wireless mechanical keyboard with a small OLED display.",
+    "discount": 0,
+    "photos": [
+      "assets/keyboard/asus-rog-azoth-black.jpg"
+    ]
+  },
+  {
+    "id": 20,
+    "type": "keyboard",
+    "name": "ASUS ROG Falchion Ace 65%",
+    "brand": "ASUS",
+    "price": 129,
+    "category": "Gaming keyboards",
+    "color": "Black",
+    "image": "assets/keyboard/asus-rog-falchion-ace.jpg",
+    "cpu": "",
+    "ram": "65%, wired, mechanical",
+    "storage": "",
+    "display": "",
+    "variants": [
+      "Standard"
+    ],
+    "stock": 9,
+    "description": "A small 65% mechanical keyboard with RGB lights that leaves more space for the mouse.",
+    "discount": 0,
+    "photos": [
+      "assets/keyboard/asus-rog-falchion-ace.jpg"
+    ]
+  },
+  {
+    "id": 21,
+    "type": "keyboard",
+    "name": "ASUS ROG Falchion Ace HFX 65%",
+    "brand": "ASUS",
+    "price": 199,
+    "category": "Gaming keyboards",
+    "color": "Black",
+    "image": "assets/keyboard/asus-rog-falchion-ace-hfx.jpg",
+    "cpu": "",
+    "ram": "65%, wired, rapid trigger",
+    "storage": "",
+    "display": "",
+    "variants": [
+      "Standard"
+    ],
+    "stock": 2,
+    "description": "A small 65% keyboard with magnetic switches and rapid trigger for very fast key presses.",
+    "discount": 0,
+    "photos": [
+      "assets/keyboard/asus-rog-falchion-ace-hfx.jpg"
+    ]
+  },
+  {
+    "id": 22,
+    "type": "keyboard",
+    "name": "ASUS ROG Strix Scope II",
+    "brand": "ASUS",
+    "price": 139,
+    "category": "Gaming keyboards",
+    "color": "Black",
+    "image": "assets/keyboard/asus-rog-strix-scope-ii.jpg",
+    "cpu": "",
+    "ram": "Full size, wired, mechanical",
+    "storage": "",
+    "display": "",
+    "variants": [
+      "Standard"
+    ],
+    "stock": 10,
+    "description": "A full-size mechanical keyboard with number keys, RGB lights and a wrist rest.",
+    "discount": 0,
+    "photos": [
+      "assets/keyboard/asus-rog-strix-scope-ii.jpg"
+    ]
+  },
+  {
+    "id": 23,
+    "type": "keyboard",
+    "name": "ASUS TUF Gaming K1",
+    "brand": "ASUS",
+    "price": 55,
+    "category": "Gaming keyboards",
+    "color": "Black",
+    "image": "assets/keyboard/asus-tuf-gaming-k1.jpg",
+    "cpu": "",
+    "ram": "Full size, wired",
+    "storage": "",
+    "display": "",
+    "variants": [
+      "Standard"
+    ],
+    "stock": 22,
+    "description": "A full-size RGB keyboard for beginners, with a volume knob and a wrist rest.",
+    "discount": 0,
+    "photos": [
+      "assets/keyboard/asus-tuf-gaming-k1.jpg"
+    ]
+  },
+  {
+    "id": 24,
+    "type": "headset",
+    "name": "ASUS ROG Delta II Wireless",
+    "brand": "ASUS",
+    "price": 229,
+    "category": "Gaming headsets",
+    "color": "White",
+    "image": "assets/headset/asus-rog-delta-ii.jpg",
+    "cpu": "",
+    "ram": "Wireless",
+    "storage": "",
+    "display": "",
+    "variants": [
+      "Standard"
+    ],
+    "stock": 6,
+    "description": "A white wireless gaming headset with RGB lights and a removable microphone.",
+    "discount": 0,
+    "photos": [
+      "assets/headset/asus-rog-delta-ii.jpg"
+    ]
+  },
+  {
+    "id": 25,
+    "type": "headset",
+    "name": "ASUS ROG Delta S Core",
+    "brand": "ASUS",
+    "price": 89,
+    "category": "Gaming headsets",
+    "color": "Black",
+    "image": "assets/headset/asus-rog-delta-s-core.jpg",
+    "cpu": "",
+    "ram": "Wired, 3.5mm",
+    "storage": "",
+    "display": "",
+    "variants": [
+      "Standard"
+    ],
+    "stock": 13,
+    "description": "A light wired headset that works with a PC, a console or a phone with a 3.5mm port.",
+    "discount": 0,
+    "photos": [
+      "assets/headset/asus-rog-delta-s-core.jpg"
+    ]
+  },
+  {
+    "id": 26,
+    "type": "headset",
+    "name": "ASUS ROG Kithara",
+    "brand": "ASUS",
+    "price": 299.99,
+    "category": "Gaming headsets",
+    "color": "Black",
+    "image": "assets/headset/asus-rog-kithara.jpg",
+    "cpu": "",
+    "ram": "Wired, 100mm planar magnetic",
+    "storage": "",
+    "display": "",
+    "variants": [
+      "Standard"
+    ],
+    "stock": 4,
+    "description": "An open-back wired headset made with HIFIMAN for very clear and natural sound.",
+    "discount": 0,
+    "photos": [
+      "assets/headset/asus-rog-kithara.jpg"
+    ]
+  },
+  {
+    "id": 27,
+    "type": "headset",
+    "name": "ASUS ROG Pelta Wireless",
+    "brand": "ASUS",
+    "price": 129,
+    "category": "Gaming headsets",
+    "color": "Black",
+    "image": "assets/headset/asus-rog-pelta.jpg",
+    "cpu": "",
+    "ram": "Wireless",
+    "storage": "",
+    "display": "",
+    "variants": [
+      "Standard"
+    ],
+    "stock": 9,
+    "description": "A comfortable wireless gaming headset with a removable microphone.",
+    "discount": 0,
+    "photos": [
+      "assets/headset/asus-rog-pelta.jpg"
+    ]
+  },
+  {
+    "id": 28,
+    "type": "headset",
+    "name": "ASUS TUF Gaming H1 Gen II",
+    "brand": "ASUS",
+    "price": 49,
+    "category": "Gaming headsets",
+    "color": "Black",
+    "image": "assets/headset/asus-tuf-gaming-h1-gen-ii.jpg",
+    "cpu": "",
+    "ram": "Wired USB, 40mm drivers",
+    "storage": "",
+    "display": "",
+    "variants": [
+      "Standard"
+    ],
+    "stock": 25,
+    "description": "A light wired headset, 297 grams, with virtual 7.1 surround sound.",
+    "discount": 0,
+    "photos": [
+      "assets/headset/asus-tuf-gaming-h1-gen-ii.jpg"
+    ]
+  },
+  {
+    "id": 29,
+    "type": "accessory",
+    "name": "ADATA SE880 External SSD 1TB",
+    "brand": "ADATA",
+    "price": 99,
+    "category": "Storage",
+    "color": "Grey",
+    "image": "assets/accessories/adata-se880-1tb.jpg",
+    "cpu": "",
+    "ram": "USB 3.2 Gen2x2 Type-C",
+    "storage": "1TB",
+    "display": "",
+    "variants": [
+      "Standard"
+    ],
+    "stock": 15,
+    "description": "A small, fast external drive for copying and backing up big files.",
+    "discount": 0,
+    "photos": [
+      "assets/accessories/adata-se880-1tb.jpg"
+    ]
+  },
+  {
+    "id": 30,
+    "type": "accessory",
+    "name": "ADATA SE880 External SSD 2TB",
+    "brand": "ADATA",
+    "price": 169,
+    "category": "Storage",
+    "color": "Grey",
+    "image": "assets/accessories/adata-se880-2tb.jpg",
+    "cpu": "",
+    "ram": "USB 3.2 Gen2x2 Type-C",
+    "storage": "2TB",
+    "display": "",
+    "variants": [
+      "Standard"
+    ],
+    "stock": 8,
+    "description": "The same small, fast external drive with twice the space.",
+    "discount": 0,
+    "photos": [
+      "assets/accessories/adata-se880-2tb.jpg"
+    ]
+  },
+  {
+    "id": 31,
+    "type": "accessory",
+    "name": "CAT6 Ethernet Cable 10m",
+    "brand": "Generic",
+    "price": 9,
+    "category": "Cables",
+    "color": "Black",
+    "image": "assets/accessories/cat6-ethernet-cable-10m.jpg",
+    "cpu": "",
+    "ram": "CAT6, 10m",
+    "storage": "",
+    "display": "",
+    "variants": [
+      "Standard"
+    ],
+    "stock": 40,
+    "description": "A 10-metre network cable for a stable internet connection.",
+    "discount": 0,
+    "photos": [
+      "assets/accessories/cat6-ethernet-cable-10m.jpg"
+    ]
+  },
+  {
+    "id": 32,
+    "type": "accessory",
+    "name": "DisplayPort to HDMI Cable 1.8m",
+    "brand": "Generic",
+    "price": 12,
+    "category": "Cables",
+    "color": "Black",
+    "image": "assets/accessories/dp-to-hdmi-cable-1-8m.jpg",
+    "cpu": "",
+    "ram": "1.8m, 1080p",
+    "storage": "",
+    "display": "",
+    "variants": [
+      "Standard"
+    ],
+    "stock": 35,
+    "description": "Connects a DisplayPort computer to an HDMI monitor or TV.",
+    "discount": 0,
+    "photos": [
+      "assets/accessories/dp-to-hdmi-cable-1-8m.jpg"
+    ]
+  }
+]

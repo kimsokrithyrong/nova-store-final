@@ -1,0 +1,63 @@
+<section class="hero">
+  <div class="hero-text">
+    <h1>Computers built for the way you work</h1>
+    <p>
+      Laptops, mice, keyboards, headsets and accessories from ASUS, MSI and ADATA. Pick what you need, add it to the cart, and print the invoice when you are ready.
+    </p>
+    <div class="hero-actions">
+      <button class="btn-primary" (click)="goTo('laptop')">Shop laptops</button>
+      <button class="btn-primary" (click)="goTo('keyboard')">Shop keyboards</button>
+      <a class="link-btn" routerLink="/products" [queryParams]="{ type: 'accessory' }">
+        {{ countOf('accessory') }} accessories
+      </a>
+    </div>
+  </div>
+  <div class="hero-image">
+    <app-product-image color="Grey" type="laptop"
+      image="assets/laptops/asus-rog-strix-g16-rtx-5070.jpg"
+      name="ASUS ROG Strix G16"></app-product-image>
+    <app-product-image color="White" type="headset"
+      image="assets/headset/asus-rog-delta-ii.jpg"
+      name="ASUS ROG Delta II"></app-product-image>
+  </div>
+</section>
+
+@if (service.error) {
+  <p class="error">{{ service.error }}</p>
+}
+
+@for (type of service.typesInShop(); track type.value) {
+  <section class="featured">
+    <div class="featured-head">
+      <h2>{{ type.label }} at the best price</h2>
+      <a routerLink="/products" [queryParams]="{ type: type.value }">
+        See all {{ countOf(type.value) }}
+      </a>
+    </div>
+
+    <div class="grid">
+      @for (item of bestPrices(type.value); track item.id) {
+        <a class="card mini" [routerLink]="['/products/detail', item.id]">
+          <div class="mini-img">
+            <app-product-image [color]="item.color" [type]="item.type" [image]="item.image"
+              [name]="item.name"></app-product-image>
+          </div>
+          <div class="mini-body">
+            <span class="brand">{{ item.brand }}</span>
+            <span class="name">{{ item.name }}</span>
+            <span class="price">
+              @if (service.discountOf(item) > 0) {
+                <s class="old-price">$ {{ item.price | number: '1.2-2' }}</s>
+              }
+              $ {{ service.salePrice(item) | number: '1.2-2' }}
+            </span>
+          </div>
+        </a>
+      }
+    </div>
+  </section>
+} @empty {
+  @if (service.loading) {
+    <p class="muted">Loading...</p>
+  }
+}

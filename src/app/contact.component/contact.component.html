@@ -1,0 +1,45 @@
+<div class="contact">
+  <div class="card info">
+    <h1>Contact us</h1>
+    <p class="muted">Questions about a build, delivery or a warranty? Send us a message.</p>
+
+    <dl>
+      <dt>Shop</dt>
+      <dd>Street 271, Phnom Penh</dd>
+      <dt>Phone</dt>
+      <dd>+855 12 345 678</dd>
+      <dt>Email</dt>
+      <dd>hello&#64;novastore.example</dd>
+      <dt>Open</dt>
+      <dd>Monday to Saturday, 8:00 &ndash; 18:00</dd>
+    </dl>
+  </div>
+
+  <div class="card form">
+    <h2>Send a message</h2>
+
+    @if (sent) {
+      <p class="ok">Thanks. We will reply to you soon.</p>
+    }
+
+    <div class="field">
+      <label for="c-name">Your name</label>
+      <input id="c-name" type="text" [(ngModel)]="name" name="name" />
+    </div>
+
+    <div class="field">
+      <label for="c-email">Email</label>
+      <input id="c-email" type="email" [(ngModel)]="email" name="email" />
+    </div>
+
+    <div class="field">
+      <label for="c-message">Message</label>
+      <textarea id="c-message" rows="4" [(ngModel)]="messageText" name="message"></textarea>
+    </div>
+
+    <div class="actions">
+      <button class="btn-primary" (click)="send()">Send message</button>
+      <button (click)="gotoHome()">Back to home</button>
+    </div>
+  </div>
+</div>
